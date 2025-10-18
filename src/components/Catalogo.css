@@ -1,0 +1,122 @@
+/* === Fondo verde con patrón de rombos === */
+.catalogo-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 3rem 2rem;
+  min-height: 100vh;
+  font-family: "Arial", sans-serif;
+  background-color: #006400;
+  background-image: 
+    linear-gradient(45deg, rgba(255, 255, 255, 0.05) 25%, transparent 25%),
+    linear-gradient(-45deg, rgba(255, 255, 255, 0.05) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, rgba(255, 255, 255, 0.05) 75%),
+    linear-gradient(-45deg, transparent 75%, rgba(255, 255, 255, 0.05) 75%);
+  background-size: 40px 40px;
+  background-position: 0 0, 0 20px, 20px -20px, -20px 0px;
+}
+
+.catalogo-title {
+  font-size: clamp(2rem, 3vw, 2.8rem);
+  font-weight: 700;
+  color: white;
+  margin-bottom: 2rem;
+  border-bottom: 3px solid white;
+  padding-bottom: 0.5rem;
+  text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+}
+
+/* === Contenedor de productos === */
+.productos-grid {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4rem;
+  width: 100%;
+  max-width: 1200px;
+}
+
+/* === Imagenes === */
+.producto-card {
+  position: relative;
+  width: 500px;
+  height: 500px;
+  border-radius: 20px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+}
+
+.producto-card:hover {
+  transform: scale(1.05);
+  box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+}
+
+/* Intercalado izquierda/derecha */
+.producto-card.left {
+  align-self: flex-start;
+}
+
+.producto-card.right {
+  align-self: flex-end;
+}
+
+/* Imagen del producto */
+.producto-imagen {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+/* Capa de información con fondo difuminado */
+.producto-info {
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(8px);
+  color: #000;
+  opacity: 0;
+  visibility: hidden;
+  border-radius: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 2rem;
+  text-align: center;
+  transition: all 0.4s ease;
+}
+
+.producto-info h2 {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+}
+
+.producto-info p {
+  font-size: 1.2rem;
+  line-height: 1.6;
+}
+
+/* Mostrar información al hacer clic */
+.producto-info.show {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* === Responsividad === */
+@media (max-width: 900px) {
+  .producto-card {
+    width: 350px;
+    height: 350px;
+  }
+}
+
+@media (max-width: 700px) {
+  .producto-card {
+    width: 90%;
+    height: auto;
+    align-self: center !important;
+  }
+}

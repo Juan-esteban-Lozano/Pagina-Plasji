@@ -1,38 +1,230 @@
-.App {
-  text-align: center;
+/* Reset y altura total */
+html, body, #root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+/* Pantalla de carga */
+.loading-screen {
+  background-color: green;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
+.loading-screen img {
+  width: 500px;
+  height: 500px;
+  border-radius: 40%;
 }
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
+/* Contenido principal */
+.main-content {
+  min-height: calc(100vh - 80px); /* Altura restante sin navbar y footer */
   display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
 }
 
-.App-link {
+/* Paneles de inicio */
+.inicio-container {
+  display: flex;
+  flex-direction: row;
+  width: 100%;
+  min-height: calc(100vh - 80px);
+  gap: 2rem;
+  padding: 2rem;
+  background-color: #006400;
+  background-image: 
+    linear-gradient(45deg, rgba(255,255,255,0.07) 25%, transparent 25%),
+    linear-gradient(-45deg, rgba(255,255,255,0.07) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, rgba(255,255,255,0.07) 75%),
+    linear-gradient(-45deg, transparent 75%, rgba(255,255,255,0.07) 75%);
+  background-size: 40px 40px;
+  background-position: 0 0, 0 20px, 20px -20px, -20px 0px;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Panel izquierdo (logo + frase) */
+.left-panel {
+  flex: 1 1 50%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  gap: 2rem;
+}
+
+/* Logo grande y centrado */
+.App-logo {
+  width: 100%;
+  max-width: 500px;
+  border-radius: 15px;
+  box-shadow: 0 12px 35px rgba(0,0,0,0.5);
+  transition: transform 0.5s ease, box-shadow 0.5s ease;
+}
+
+.App-logo:hover {
+  transform: scale(1.08);
+  box-shadow: 0 18px 45px rgba(0,0,0,0.6);
+}
+
+/* Frase llamativa centrada */
+.descripcion-extra {
+  font-size: 1.6rem;
+  font-weight: bold;
+  color: #fff;
+  background-color: rgba(0,100,0,0.85);
+  padding: 1.2rem 2rem;
+  border-radius: 20px;
+  line-height: 1.4;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+  text-align: center;
+  max-width: 600px;
+}
+
+.descripcion-extra .highlight {
+  color: #ffd700;
+  font-weight: bolder;
+  text-shadow: 1px 1px 3px rgba(0,0,0,0.5);
+}
+
+/* Panel derecho (carrusel) */
+.right-panel {
+  flex: 1 1 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  max-height: 800px;
+  width: 100%;
+  overflow: hidden;
+}
+
+/* Carrusel */
+.slick-slider, .slick-list, .slick-track {
+  width: 100%;
+  height: 100%;
+}
+
+.slide-container {
+  display: flex !important;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+}
+
+.slide-container img {
+  max-height: 800px;
+  width: auto;
+  border-radius: 15px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.35);
+  transition: transform 0.5s ease, box-shadow 0.5s ease;
+}
+
+.slide-container img:hover {
+  transform: scale(1.08);
+  box-shadow: 0 12px 30px rgba(0,0,0,0.5);
+}
+
+/* Footer */
+footer {
+  background-color: black;
+  color: white;
+  text-align: center;
+  padding: 1.5rem 1rem;
+  font-size: clamp(1rem, 2.5vw, 1.2rem);
+  font-weight: bold;
+}
+
+/* Navbar */
+nav {
+  background-color: black;
+  color: white;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  padding: 1rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+nav ul {
+  display: flex;
+  list-style: none;
+  gap: 2rem;
+  margin: 0;
+  padding: 0;
+  flex-wrap: wrap;
+  transition: max-height 0.3s ease;
+}
+
+nav ul li a {
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+  transition: color 0.3s ease;
+}
+
+nav ul li a:hover {
   color: #61dafb;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
+/* Menú hamburguesa */
+.menu-toggle {
+  display: none;
+  flex-direction: column;
+  cursor: pointer;
+}
+
+.menu-toggle span {
+  height: 3px;
+  width: 25px;
+  background: white;
+  margin: 4px 0;
+  transition: 0.3s;
+}
+
+/* RESPONSIVE */
+@media (max-width: 1024px) {
+  .inicio-container {
+    flex-direction: column;
+    gap: 2rem;
+    min-height: auto;
   }
-  to {
-    transform: rotate(360deg);
+  .App-logo { max-width: 400px; }
+  .descripcion-extra { max-width: 450px; font-size: 1.45rem; padding: 1rem 1.8rem; }
+  .right-panel { max-height: 280px; }
+}
+
+@media (max-width: 767px) {
+  .inicio-container {
+    flex-direction: column;
   }
+  .App-logo { max-width: 300px; }
+  .descripcion-extra { max-width: 350px; font-size: 1.3rem; padding: 0.9rem 1.5rem; }
+  .right-panel { max-height: 250px; }
+  nav ul {
+    flex-direction: column;
+    gap: 1rem;
+    width: 100%;
+    max-height: 0;
+    overflow: hidden;
+  }
+  nav ul.active {
+    max-height: 500px;
+    padding: 1rem 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .App-logo { max-width: 250px; margin-bottom: 1rem; }
+  .descripcion-extra { max-width: 280px; font-size: 1.1rem; padding: 0.7rem 1rem; }
+  .right-panel { max-height: 200px; }
 }
